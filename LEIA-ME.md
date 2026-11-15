@@ -28,10 +28,14 @@ Use **Localizar e substituir** (Ctrl+H no VS Code) em `index.html`:
 
 | Procure | Troque por | Onde aparece |
 |---|---|---|
-| `5591999999999` | 55 + DDD + número, só dígitos (ex.: `5591988887777`) | 2 links de WhatsApp |
 | `CRC-UF 000000/O` | seu registro (ex.: `CRC-PA 012345/O`) | rodapé |
 | `seudominio.com.br` | seu domínio | 3 tags no topo do arquivo |
 | `Luiza Favacho` | nome completo como deve aparecer | rodapé |
+
+### WhatsApp
+
+O número aparece em 2 links no `index.html` (botão principal e botão flutuante), no formato
+`5521997950711` (55 + DDD + número, só dígitos). Para trocar, substitua nos dois lugares.
 
 A mensagem pronta do WhatsApp está codificada no link (`?text=Ol%C3%A1...`). Para mudá-la,
 escreva a nova frase em <https://www.urlencoder.org> e cole o resultado depois de `?text=`.
