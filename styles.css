@@ -134,6 +134,35 @@ a { color: var(--verde); }
   margin-bottom: 2rem;
 }
 
+/* Foto da Luiza: no celular fica abaixo do botão; no computador, ao lado do texto */
+.hero__grade {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.hero__foto {
+  position: relative;
+  width: min(100%, 22rem);
+  justify-self: center;
+}
+.hero__foto::before {            /* moldura areia deslocada, detalhe decorativo */
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border: 1px solid var(--areia);
+  border-radius: 1.5rem;
+  background: var(--branco);
+}
+.hero__foto img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+
 /* ---------- Botões ---------- */
 .botao {
   display: flex;               /* largura total no celular */
@@ -245,7 +274,13 @@ a { color: var(--verde); }
 
 /* Computador */
 @media (min-width: 64rem) {
-  .hero { padding-block: 7rem 7.5rem; }
+  .hero { padding-block: 5.5rem 6rem; }
+  .hero__grade {
+    grid-template-columns: 1fr 26rem;
+    align-items: center;
+    gap: 4rem;
+  }
+  .hero__foto { width: 100%; }
   .servicos { padding-block: 5rem 6rem; }
   .servicos__lista { grid-template-columns: repeat(4, 1fr); }
 

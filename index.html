@@ -68,7 +68,8 @@
 
     <!-- ===================== DESTAQUE (HERO) ===================== -->
     <section class="hero" aria-labelledby="hero-titulo">
-      <div class="container">
+      <div class="container hero__grade">
+        <div class="hero__texto">
         <!-- EDITE AQUI: selo, título e subtítulo -->
         <p class="selo">Contabilidade para quem empreende</p>
         <h1 id="hero-titulo">Sua contabilidade em dia, sem complicação.</h1>
@@ -84,6 +85,18 @@
           <svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icone-whatsapp"/></svg>
           Fale comigo no WhatsApp
         </a>
+        </div>
+
+        <!-- FOTO: para trocar, substitua os arquivos foto-luiza-480.jpg e foto-luiza-800.jpg
+             (fotos quadradas, mesmo nome). EDITE AQUI o texto alternativo (alt). -->
+        <div class="hero__foto">
+          <img src="foto-luiza-800.jpg"
+               srcset="foto-luiza-480.jpg 480w, foto-luiza-800.jpg 800w"
+               sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 22rem, 80vw"
+               width="800" height="800"
+               alt="Luiza, contadora, sorrindo, de blazer preto e blusa branca"
+               fetchpriority="high">
+        </div>
       </div>
     </section>
 

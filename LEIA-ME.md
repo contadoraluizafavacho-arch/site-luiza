@@ -10,6 +10,7 @@ Cada alteração enviada ao GitHub (branch `main`) é publicada automaticamente 
 | `index.html` | Todo o conteúdo do site (textos, links, WhatsApp, CRC) |
 | `styles.css` | Visual: cores, fontes, espaçamentos |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícone "L" da aba do navegador e do celular |
+| `foto-luiza-480.jpg`, `foto-luiza-800.jpg` | Sua foto no destaque (para trocar, substitua por fotos quadradas com o mesmo nome) |
 | `og-image.png` | Imagem que aparece quando o link é compartilhado no WhatsApp/Instagram |
 | `vercel.json` | Configuração da Vercel (não precisa mexer) |
 
