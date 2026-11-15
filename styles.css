@@ -1,0 +1,260 @@
+/* ============================================================
+   ESTILOS — LUIZA CONTADORA
+   Mobile first: as regras base valem para celular; os blocos
+   @media (min-width: ...) ajustam para telas maiores.
+   ============================================================ */
+
+/* ---------- Cores, fontes e medidas (EDITE AQUI para mudar a identidade) ---------- */
+:root {
+  --verde-escuro: #1F3D36;   /* cor principal: títulos, botão principal */
+  --verde:        #2D5A4F;   /* cor secundária: selo, ícones */
+  --creme:        #F6F1E9;   /* fundo */
+  --areia:        #E8DFD0;   /* bordas e detalhes */
+  --branco:       #FFFDF9;   /* fundo dos cartões */
+  --texto:        #2B2B28;   /* texto corrido */
+  --texto-suave:  #55554F;   /* textos secundários */
+  --whatsapp:     #25D366;   /* botão flutuante */
+
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-texto:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --largura-max: 68rem;
+  --raio: 0.875rem;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--verde-escuro);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--verde); }
+
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Link "Pular para o conteúdo" (aparece só ao navegar pelo teclado) */
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  z-index: 100;
+}
+.pular:focus { top: 1rem; }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--areia);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.marca__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.625rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+.marca__cargo {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* ---------- Destaque (hero) ---------- */
+.hero {
+  padding-block: 3rem 3.5rem;
+}
+
+.selo {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--verde);
+  background: var(--branco);
+  border: 1px solid var(--areia);
+  border-radius: 999px;
+  padding: 0.375rem 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.125rem, 8vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  max-width: 16ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero__sub {
+  font-size: 1.125rem;
+  color: var(--texto-suave);
+  max-width: 36rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: flex;               /* largura total no celular */
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.botao .icone { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+
+.botao--principal {
+  background: var(--verde-escuro);
+  color: var(--creme);
+}
+.botao--principal:hover { background: var(--verde); }
+.botao--principal:active { transform: translateY(1px); }
+
+/* ---------- Serviços ---------- */
+.servicos {
+  padding-block: 3.5rem 4.5rem;
+  background: var(--branco);
+  border-block: 1px solid var(--areia);
+}
+
+.servicos h2 {
+  font-size: clamp(1.75rem, 5vw, 2.375rem);
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.servicos__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.cartao {
+  background: var(--creme);
+  border: 1px solid var(--areia);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+.cartao h3 { font-size: 1.3125rem; margin-bottom: 0.5rem; }
+.cartao p { margin: 0; color: var(--texto-suave); font-size: 1rem; }
+
+.cartao__icone {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding-block: 2.5rem 6.5rem;   /* espaço extra embaixo para o botão flutuante */
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+.rodape__nome { font-weight: 500; color: var(--texto); }
+.rodape__privacidade { max-width: 44rem; margin: 0; }
+
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--branco), 0 6px 18px rgba(31, 61, 54, 0.28);
+  transition: transform 0.2s ease;
+}
+.whatsapp-flutuante svg { width: 1.75rem; height: 1.75rem; }
+.whatsapp-flutuante:hover { transform: scale(1.06); }
+
+/* ============================================================
+   TELAS MAIORES
+   ============================================================ */
+
+/* Tablet em diante */
+@media (min-width: 40rem) {
+  .container { padding-inline: 2rem; }
+
+  .hero { padding-block: 5rem 5.5rem; }
+
+  .botao { display: inline-flex; width: auto; }   /* botão deixa de ocupar a largura toda */
+
+  .servicos__lista { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+
+/* Computador */
+@media (min-width: 64rem) {
+  .hero { padding-block: 7rem 7.5rem; }
+  .servicos { padding-block: 5rem 6rem; }
+  .servicos__lista { grid-template-columns: repeat(4, 1fr); }
+
+  .whatsapp-flutuante { width: 4rem; height: 4rem; right: 1.5rem; bottom: 1.5rem; }
+  .whatsapp-flutuante svg { width: 2rem; height: 2rem; }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
