@@ -1,182 +1,502 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  SITE — LUIZA CONTADORA
-  ------------------------------------------------------------
-  Para editar textos simples, procure pelos comentários
-  "EDITE AQUI". Veja também o arquivo LEIA-ME.md.
-
-  Itens ainda provisórios (trocar com Ctrl+H em todo o arquivo):
-    CRC-UF 000000/O      -> número do seu CRC
-    seudominio.com.br    -> domínio definitivo
-  ============================================================
--->
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luiza Favacho | Contadora para profissionais da saúde e famílias atípicas</title>
+<meta name="description" content="Contabilidade para psicólogos, fonoaudiólogos, terapeutas, fisioterapeutas, médicos e clínicas, e Imposto de Renda para famílias atípicas. Fale com a Luiza pelo WhatsApp.">
+<meta property="og:title" content="Luiza Favacho | Contadora">
+<meta property="og:description" content="Contabilidade para profissionais da saúde e Imposto de Renda para famílias atípicas.">
+<meta property="og:image" content="https://luizacontadora.com.br/og-image.png">
+<meta property="og:url" content="https://luizacontadora.com.br/">
+<meta name="theme-color" content="#B25634">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  ================= PARA EDITAR =================
+  WhatsApp ......... 5521997950711 (procure "wa.me")
+  CRC .............. CRC-RJ 139252 (rodapé, destaque e "Sobre mim")
+  Nº de clientes ... "8 empresas" na seção "Sobre mim" — atualize quando crescer
+  Fotos ............ foto-luiza-800.jpg (destaque, já existe)
+                     foto-luiza-2.jpg  (seção "Sobre mim" — se não existir, usa a do destaque)
+  Conteúdos ........ cada cartão da seção "Conteúdos" é um <article class="post">
+                     Para adicionar um novo, copie um bloco e troque título, etiqueta e texto.
+  ===============================================
+-->
+<style>
+  :root{
+    --creme:#F6EDE3;
+    --creme-2:#FBF6F0;
+    --terracota:#B25634;
+    --terracota-esc:#7A341E;
+    --terracota-clara:#E2C4AF;
+    --marrom:#3B2418;
+    --suave:#6E5446;
+    --whats:#25D366;
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;background:var(--creme);color:var(--marrom);line-height:1.65;font-size:16px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 6vw}
+  h1,h2,h3{font-family:'Lora',Georgia,serif;color:var(--terracota-esc);line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+  h3{font-size:1.3rem;margin-bottom:8px}
+  .etiqueta{display:inline-block;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--terracota);background:var(--creme-2);border:1px solid var(--terracota-clara);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .lead{color:var(--suave);font-size:1.08rem;max-width:620px}
+  section{padding:88px 0}
 
-  <!-- EDITE AQUI: título da aba e do Google (até ~60 caracteres) -->
-  <title>Luiza Contadora | Contabilidade para quem empreende</title>
+  /* Cabeçalho */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,237,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--terracota-clara)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+  .marca{font-family:'Lora',serif;font-weight:700;font-size:1.25rem;color:var(--terracota-esc);text-decoration:none}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca .mono{width:40px;height:40px;border-radius:10px;background:var(--terracota);color:var(--creme);display:grid;place-items:center;font-family:'Lora',serif;font-weight:500;font-size:1.05rem;letter-spacing:-.04em;margin:0}
+  .marca span:not(.mono){font-family:'Poppins',sans-serif;font-weight:400;font-size:.85rem;color:var(--suave);margin-left:6px}
+  nav{display:flex;gap:26px;font-size:.92rem}
+  nav a{text-decoration:none;color:var(--marrom)}
+  nav a:hover{color:var(--terracota)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--terracota);color:#fff;text-decoration:none;
+    font-weight:600;padding:15px 28px;border-radius:999px;transition:background .15s,transform .15s;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+  .btn:hover{background:var(--terracota-esc);transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;fill:currentColor}
+  .btn-sm{padding:10px 18px;font-size:.88rem}
+  .btn-claro{background:transparent;color:var(--terracota-esc);border:1.5px solid var(--terracota)}
+  .btn-claro:hover{background:var(--terracota);color:#fff}
 
-  <!-- EDITE AQUI: descrição que aparece no Google (até ~155 caracteres) -->
-  <meta name="description" content="Contabilidade para MEIs, pequenos negócios e Imposto de Renda de pessoa física. Atendimento próximo e linguagem clara. Fale comigo no WhatsApp.">
+  /* Destaque */
+  .hero{padding:64px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);margin-bottom:20px}
+  .hero h1 em{color:var(--terracota);font-style:italic}
+  .hero .lead{margin-bottom:32px}
+  .acoes{display:flex;flex-wrap:wrap;gap:14px}
+  .foto-hero{position:relative}
+  .foto-hero::before{content:"";position:absolute;inset:22px -22px -22px 22px;background:var(--terracota-clara);border-radius:var(--raio)}
+  .foto-hero img{position:relative;border-radius:var(--raio);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .selo-foto{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(59,36,24,.12);font-size:.85rem}
+  .selo-foto strong{display:block;font-family:'Lora',serif;color:var(--terracota-esc);font-size:1rem}
 
-  <meta name="theme-color" content="#1F3D36">
-  <link rel="canonical" href="https://seudominio.com.br/">
+  /* Nichos */
+  .nichos{background:var(--creme-2)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .cartao{background:#fff;border:1px solid var(--terracota-clara);border-radius:var(--raio);padding:30px;display:flex;flex-direction:column;gap:10px}
+  .cartao .icone{width:48px;height:48px;border-radius:12px;background:var(--creme);display:grid;place-items:center;color:var(--terracota);margin-bottom:6px}
+  .cartao .icone svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cartao p{color:var(--suave);font-size:.95rem}
+  .cartao ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .cartao li{font-size:.8rem;background:var(--creme);color:var(--terracota-esc);padding:4px 12px;border-radius:999px}
+  .cartao .link{margin-top:auto;padding-top:12px;font-weight:600;color:var(--terracota);text-decoration:none;font-size:.92rem}
+  .cartao .link:hover{text-decoration:underline}
 
-  <!-- Ícone da aba (favicon) -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  /* Serviços */
+  .servicos-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+  .servico{display:flex;gap:18px;padding:24px;border-radius:var(--raio);background:var(--creme-2);border:1px solid var(--terracota-clara)}
+  .servico .num{font-family:'Lora',serif;font-weight:700;font-size:1.6rem;color:var(--terracota);min-width:40px}
+  .servico p{color:var(--suave);font-size:.95rem}
 
-  <!-- Compartilhamento (WhatsApp, Instagram, Facebook, LinkedIn) -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Luiza Contadora">
-  <meta property="og:title" content="Luiza Contadora | Contabilidade para quem empreende">
-  <meta property="og:description" content="Sua contabilidade em dia, sem complicação. Atendimento próximo e linguagem clara.">
-  <meta property="og:url" content="https://seudominio.com.br/">
-  <meta property="og:image" content="https://seudominio.com.br/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Luiza Contadora: sua contabilidade em dia, sem complicação.">
-  <meta name="twitter:card" content="summary_large_image">
+  /* Famílias atípicas */
+  .atipicas{background:var(--terracota);color:#fff}
+  .atipicas h2{color:#fff}
+  .atipicas .etiqueta{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .atipicas .lead{color:#F6E3D6}
+  .atipicas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .checklist li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 18px}
+  .checklist svg{flex:none;width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;margin-top:2px}
+  .atipicas .btn{background:#fff;color:var(--terracota-esc);margin-top:28px}
+  .atipicas .btn:hover{background:var(--creme)}
+  .aviso{font-size:.82rem;color:#F6E3D6;margin-top:16px}
 
-  <!-- Fontes: Fraunces (títulos) e Inter (textos) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  /* Conteúdos (carrossel) */
+  .topo-carrossel{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .setas{display:flex;gap:10px}
+  .seta{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--terracota);background:transparent;color:var(--terracota);cursor:pointer;display:grid;place-items:center}
+  .seta:hover{background:var(--terracota);color:#fff}
+  .seta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+  .carrossel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 2px 12px;scrollbar-width:none}
+  .carrossel::-webkit-scrollbar{display:none}
+  .post{flex:0 0 300px;scroll-snap-align:start;aspect-ratio:4/5;border-radius:var(--raio);padding:28px;display:flex;flex-direction:column;
+    background:var(--creme-2);border:1px solid var(--terracota-clara);position:relative;overflow:hidden;text-decoration:none;color:var(--marrom);transition:transform .2s}
+  .post:hover{transform:translateY(-4px)}
+  .post::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--terracota)}
+  .post .tag{align-self:flex-start;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;background:var(--terracota-clara);color:var(--terracota-esc);padding:5px 12px;border-radius:999px}
+  .post h3{font-size:1.45rem;margin:22px 0 12px}
+  .post p{font-size:.9rem;color:var(--suave)}
+  .post .rodape{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--suave);border-top:1px solid var(--terracota-clara);padding-top:14px}
+  .post .rodape b{color:var(--terracota);font-weight:600}
+  .post.escuro{background:var(--terracota-esc);color:#fff;border-color:var(--terracota-esc)}
+  .post.escuro::before{background:var(--terracota-clara)}
+  .post.escuro h3{color:#fff}
+  .post.escuro p,.post.escuro .rodape{color:#F1D9CA;border-color:rgba(255,255,255,.25)}
+  .post.escuro .rodape b{color:#fff}
+  .post.escuro .tag{background:rgba(255,255,255,.15);color:#fff}
 
-  <link rel="stylesheet" href="styles.css">
+  /* Sobre */
+  .sobre{background:var(--creme-2)}
+  .sobre .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .sobre img{border-radius:var(--raio);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .sobre p{margin-bottom:14px;color:var(--suave)}
+  .sobre p strong{color:var(--marrom)}
+  .numeros{display:flex;gap:28px;margin:24px 0 28px;flex-wrap:wrap}
+  .numeros div{border-left:3px solid var(--terracota);padding-left:14px}
+  .numeros strong{display:block;font-family:'Lora',serif;color:var(--terracota-esc);font-size:1.15rem}
+  .numeros span{font-size:.85rem;color:var(--suave)}
+
+  /* Reforma, valores e compromissos */
+  .reforma{margin-top:26px;padding:20px 24px;border-radius:14px;background:var(--terracota-clara);color:var(--terracota-esc);font-size:.95rem}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+  .valor{background:var(--creme-2);border:1px solid var(--terracota-clara);border-top:4px solid var(--terracota);border-radius:14px;padding:24px}
+  .valor h3{font-size:1.12rem}
+  .valor p{color:var(--suave);font-size:.92rem}
+  .valor.forte{border-top-color:var(--terracota-esc)}
+  .compromissos{margin-top:72px}
+  @media (max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq-lista{margin-top:36px;display:flex;flex-direction:column;gap:12px;max-width:820px}
+  details{background:var(--creme-2);border:1px solid var(--terracota-clara);border-radius:14px;padding:20px 24px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;color:var(--marrom)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--terracota);font-size:1.4rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--suave);font-size:.95rem}
+
+  /* Chamada final */
+  .cta-final{text-align:center}
+  .cta-final .lead{margin:0 auto 30px}
+
+  footer{background:var(--marrom);color:#E9D8CC;padding:44px 0;font-size:.85rem}
+  footer .wrap{display:flex;flex-direction:column;gap:14px}
+  footer .linha{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:#fff}
+  footer .logo-rodape{align-self:flex-start;background:var(--terracota);color:var(--creme);border-radius:12px;padding:18px 26px;display:flex;flex-direction:column;align-items:center;font-family:'Lora',serif;margin-bottom:8px}
+  footer .logo-rodape .lf{font-size:2.4rem;line-height:1;letter-spacing:-.06em}
+  footer .logo-rodape .nome{font-size:1.05rem;letter-spacing:.06em;margin-top:6px}
+  footer .logo-rodape .sub{font-family:'Poppins',sans-serif;font-size:.6rem;letter-spacing:.35em;margin-top:2px}
+  footer .priv{color:#C9B3A5;font-size:.8rem;max-width:760px}
+
+  .flutuante{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--whats);display:grid;place-items:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;transition:transform .15s}
+  .flutuante:hover{transform:scale(1.08)}
+  .flutuante svg{width:32px;height:32px;fill:#fff}
+
+  @media (max-width:900px){
+    nav{display:none}
+    .hero .wrap,.atipicas .wrap,.sobre .wrap{grid-template-columns:1fr;gap:40px}
+    .foto-hero{max-width:420px;margin:0 auto}
+    .grid-3,.servicos-lista{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .marca span:not(.mono){display:none}
+    .acoes .btn{width:100%}
+    .post{flex-basis:82%}
+    .selo-foto{left:8px}
+  }
+</style>
 </head>
 <body>
 
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><span class="mono" aria-hidden="true">LF</span>Luiza Favacho <span>Contabilidade</span></a>
+    <nav aria-label="Menu principal">
+      <a href="#para-quem">Para quem</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#familias-atipicas">Famílias atípicas</a>
+      <a href="#conteudos">Conteúdos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#como-trabalho">Como trabalho</a>
+    </nav>
+    <a class="btn btn-sm" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
 
-  <!-- ===================== CABEÇALHO ===================== -->
-  <header class="cabecalho">
-    <div class="container">
-      <a class="marca" href="#conteudo" aria-label="Luiza Contadora, página inicial">
-        <span class="marca__nome">Luiza</span>
-        <span class="marca__cargo">Contadora</span>
-      </a>
+<main id="inicio">
+
+  <!-- DESTAQUE -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Contabilidade com cuidado</span>
+        <h1>Contabilidade para <em>profissionais da saúde</em> e famílias atípicas.</h1>
+        <p class="lead">Você cuida dos seus pacientes e da sua família. Eu cuido dos seus impostos, com linguagem clara e atendimento próximo, para você pagar o certo e não cair na malha fina.</p>
+        <div class="acoes">
+          <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+            Fale comigo no WhatsApp
+          </a>
+          <a class="btn btn-claro" href="#para-quem">Veja para quem eu trabalho</a>
+        </div>
+      </div>
+      <div class="foto-hero">
+        <img src="foto-luiza-800.jpg" alt="Luiza Favacho, contadora, sorrindo, de blazer preto e blusa branca" width="800" height="1000">
+        <div class="selo-foto"><strong>10 anos de experiência</strong>Contadora · CRC-RJ 139252</div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="conteudo">
+  <!-- NICHOS -->
+  <section class="nichos" id="para-quem">
+    <div class="wrap">
+      <span class="etiqueta">Para quem eu trabalho</span>
+      <h2>Contabilidade feita para a sua realidade</h2>
+      <p class="lead">Cada profissão tem regras próprias de imposto. Por isso eu me especializei em quem cuida de pessoas.</p>
 
-    <!-- ===================== DESTAQUE (HERO) ===================== -->
-    <section class="hero" aria-labelledby="hero-titulo">
-      <div class="container hero__grade">
-        <div class="hero__texto">
-        <!-- EDITE AQUI: selo, título e subtítulo -->
-        <p class="selo">Contabilidade para quem empreende</p>
-        <h1 id="hero-titulo">Sua contabilidade em dia, sem complicação.</h1>
-        <p class="hero__sub">
-          Atendimento próximo e linguagem clara para você entender seus números
-          e focar no que importa: o seu negócio.
-        </p>
+      <div class="grid-3">
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <h3>Profissionais da saúde</h3>
+          <p>Atende como pessoa física ou tem CNPJ? Eu te ajudo a escolher o caminho com menos imposto e a manter tudo em dia.</p>
+          <ul><li>Psicólogos</li><li>Fonoaudiólogos</li><li>Terapeutas ocupacionais</li><li>Fisioterapeutas</li><li>Terapeutas ABA</li><li>Médicos</li></ul>
+          <a class="link" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20profissional%20da%20sa%C3%BAde%20e%20quero%20organizar%20meus%20impostos." target="_blank" rel="noopener">Quero organizar meus impostos →</a>
+        </article>
 
-        <!-- Link do WhatsApp: número 5521997950711 (55 + DDD + número, só dígitos) -->
-        <a class="botao botao--principal"
-           href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
-           target="_blank" rel="noopener">
-          <svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icone-whatsapp"/></svg>
-          Fale comigo no WhatsApp
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M12 8v4M10 10h4"/></svg></div>
+          <h3>Clínicas multidisciplinares</h3>
+          <p>Contabilidade mensal, folha de pagamento e organização dos repasses aos profissionais, com relatórios que você entende.</p>
+          <ul><li>Clínicas de terapias</li><li>Consultórios</li><li>Espaços compartilhados</li></ul>
+          <a class="link" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20tenho%20uma%20cl%C3%ADnica%20e%20quero%20saber%20sobre%20a%20contabilidade%20mensal." target="_blank" rel="noopener">Falar sobre a minha clínica →</a>
+        </article>
+
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.4-4.6 3.5-4.6s3.5 2 3.5 4.6"/></svg></div>
+          <h3>Famílias atípicas</h3>
+          <p>Imposto de Renda feito com atenção às despesas com terapias, laudos e dependentes, para você não pagar a mais.</p>
+          <ul><li>Mães e pais atípicos</li><li>TEA, TDAH e outras condições</li></ul>
+          <a class="link" href="#familias-atipicas">Saiba mais →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <span class="etiqueta">Serviços</span>
+      <h2>Como posso ajudar</h2>
+      <p class="lead">Do primeiro CNPJ à declaração anual, com orientação em cada etapa.</p>
+
+      <div class="servicos-lista">
+        <div class="servico"><span class="num">01</span><div><h3>Abertura de CNPJ</h3><p>Avalio se vale a pena sair da pessoa física, escolho o melhor regime e cuido de toda a papelada.</p></div></div>
+        <div class="servico"><span class="num">02</span><div><h3>Carnê-leão e Receita Saúde</h3><p>Para quem atende como autônomo: recibos, carnê-leão e lançamentos mensais organizados e conferidos.</p></div></div>
+        <div class="servico"><span class="num">03</span><div><h3>Contabilidade mensal</h3><p>Impostos, folha, pró-labore e obrigações do mês em dia, para consultórios e clínicas.</p></div></div>
+        <div class="servico"><span class="num">04</span><div><h3>Imposto de Renda</h3><p>Declaração de pessoa física completa, com atenção especial a despesas médicas e dependentes.</p></div></div>
+        <div class="servico"><span class="num">05</span><div><h3>Planejamento tributário</h3><p>Revisão anual do seu regime para você pagar o imposto certo, nem um real a mais.</p></div></div>
+        <div class="servico"><span class="num">06</span><div><h3>Departamento pessoal</h3><p>Folha, pró-labore, eSocial, admissões, férias e rescisões, feitos por parceira especializada, com meu acompanhamento.</p></div></div>
+        <div class="servico"><span class="num">07</span><div><h3>Legalização e MEI</h3><p>Alterações no contrato social, inclusão de atividades, alvarás, certidões e formalização de MEI.</p></div></div>
+        <div class="servico"><span class="num">08</span><div><h3>Relatórios para você</h3><p>Resumo do mês com faturamento, impostos e resultado, explicado em linguagem simples.</p></div></div>
+      </div>
+      <div class="reforma">
+        <strong>Reforma Tributária:</strong> a CBS e o IBS já começaram a entrar na rotina das empresas, e quem está no Simples terá escolhas a fazer. Eu analiso o seu caso e oriento cada passo.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMÍLIAS ATÍPICAS -->
+  <section class="atipicas" id="familias-atipicas">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Imposto de Renda · Famílias atípicas</span>
+        <h2>Sua família pode estar pagando imposto a mais</h2>
+        <p class="lead">Terapias, consultas e acompanhamento do seu filho podem reduzir o seu imposto ou aumentar a sua restituição. Mas os detalhes fazem diferença, e um erro leva direto para a malha fina.</p>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20de%20uma%20fam%C3%ADlia%20at%C3%ADpica%20e%20quero%20ajuda%20com%20o%20Imposto%20de%20Renda." target="_blank" rel="noopener">Quero revisar a minha declaração</a>
+        <p class="aviso">Atendimento da declaração o ano todo. A temporada do IR vai de março a maio: quanto antes você organizar, mais tranquilo fica.</p>
+      </div>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Terapias como despesa médica:</strong> fonoaudiologia, terapia ocupacional, psicologia e fisioterapia lançadas do jeito certo.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Dependentes:</strong> quem pode ser incluído e em quais casos não há limite de idade.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Recibos e laudos organizados:</strong> uma rotina simples para guardar tudo ao longo do ano.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Escola especializada:</strong> o que a lei permite deduzir e o que depende de decisão judicial, para não cair na malha fina.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Rede de parceiros:</strong> indico despachante e advogados de confiança para isenções e ações judiciais.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTEÚDOS (CARROSSEL) -->
+  <section id="conteudos">
+    <div class="wrap">
+      <div class="topo-carrossel">
+        <div>
+          <span class="etiqueta">Conteúdos</span>
+          <h2>Dicas que eu publico no Instagram</h2>
+          <p class="lead">Carrosséis curtos sobre imposto, saúde e famílias atípicas. Toque em um cartão para ver no Instagram.</p>
+        </div>
+        <div class="setas">
+          <button class="seta" type="button" aria-label="Conteúdo anterior" onclick="rolar(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="seta" type="button" aria-label="Próximo conteúdo" onclick="rolar(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="carrossel" id="carrossel">
+        <a class="post escuro" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Famílias atípicas</span>
+          <h3>Família atípica pode estar pagando imposto a mais</h3>
+          <p>O que entra como despesa médica e onde muitas famílias deixam dinheiro na mesa.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
         </a>
-        </div>
-
-        <!-- FOTO: para trocar, substitua os arquivos foto-luiza-480.jpg e foto-luiza-800.jpg
-             (fotos quadradas, mesmo nome). EDITE AQUI o texto alternativo (alt). -->
-        <div class="hero__foto">
-          <img src="foto-luiza-800.jpg"
-               srcset="foto-luiza-480.jpg 480w, foto-luiza-800.jpg 800w"
-               sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 22rem, 80vw"
-               width="800" height="800"
-               alt="Luiza, contadora, sorrindo, de blazer preto e blusa branca"
-               fetchpriority="high">
-        </div>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Autônomos</span>
+          <h3>CNPJ para autônomo: vale a pena?</h3>
+          <p>Quando abrir empresa reduz o imposto de quem atende como pessoa física.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Empresas</span>
+          <h3>Fim da escala 6x1: o que muda</h3>
+          <p>O que clínicas e consultórios com funcionários precisam ajustar.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Famílias atípicas</span>
+          <h3>Dedução integral da escola: cuidado</h3>
+          <p>Por que fazer por conta própria pode levar à malha fina.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Saúde</span>
+          <h3>Receita Saúde: confira seus recibos de 2026</h3>
+          <p>Um checklist rápido antes de fechar o ano.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Empresas</span>
+          <h3>13º e férias sem susto</h3>
+          <p>Como se planejar para os pagamentos de fim de ano.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Planejamento</span>
+          <h3>Planejamento 2027: revise seu regime</h3>
+          <p>Janeiro é a hora de decidir como sua empresa vai pagar imposto no ano.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post escuro" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Instagram</span>
+          <h3>Siga @contadora.luizafavacho</h3>
+          <p>Conteúdo novo toda semana: carrosséis, reels e bastidores.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Seguir →</b></div>
+        </a>
       </div>
-    </section>
-
-    <!-- ===================== SERVIÇOS ===================== -->
-    <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
-      <div class="container">
-        <h2 id="servicos-titulo">Como posso ajudar</h2>
-
-        <!-- EDITE AQUI: cada <li> é um cartão de serviço.
-             Para adicionar um serviço, copie um <li> inteiro e cole abaixo. -->
-        <ul class="servicos__lista">
-          <li class="cartao">
-            <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/></svg>
-            <h3>Abertura de empresa</h3>
-            <p>Do CNPJ às licenças: cuido da papelada e explico cada etapa para você começar do jeito certo.</p>
-          </li>
-          <li class="cartao">
-            <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            <h3>MEI</h3>
-            <p>Formalização, guia DAS e declaração anual em dia. E orientação quando chegar a hora de crescer.</p>
-          </li>
-          <li class="cartao">
-            <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <h3>Contabilidade mensal</h3>
-            <p>Impostos, folha e obrigações do mês organizados, com relatórios que você consegue entender.</p>
-          </li>
-          <li class="cartao">
-            <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>
-            <h3>Imposto de Renda</h3>
-            <p>Declaração de pessoa física feita com cuidado, conferindo cada detalhe com você.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!--
-      PRÓXIMAS SEÇÕES (fase 2) — entram aqui, entre Serviços e o rodapé:
-        <section class="sobre" id="sobre">…</section>          Sobre mim + foto
-        <section class="depoimentos" id="depoimentos">…</section>
-        <section class="faq" id="perguntas">…</section>
-        <section class="contato" id="contato">…</section>        Formulário
-      Use <section> + <div class="container"> + <h2>, como em Serviços.
-    -->
-
-  </main>
-
-  <!-- ===================== RODAPÉ ===================== -->
-  <footer class="rodape">
-    <div class="container">
-      <!-- EDITE AQUI: nome completo e número do CRC -->
-      <p class="rodape__nome">
-        © <span id="ano">2026</span> Luiza Favacho · Contadora · CRC-UF 000000/O
-      </p>
-      <!-- EDITE AQUI: aviso de privacidade (LGPD) -->
-      <p class="rodape__privacidade">
-        <strong>Privacidade:</strong> este site não usa cookies, não tem formulários
-        e não coleta seus dados pessoais. Se você me chamar no WhatsApp, as
-        informações da conversa são usadas apenas para responder ao seu contato
-        e prestar o serviço solicitado.
-      </p>
     </div>
-  </footer>
+  </section>
 
-  <!-- ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== -->
-  <!-- Link do WhatsApp: número 5521997950711 (55 + DDD + número, só dígitos) -->
-  <a class="whatsapp-flutuante"
-     href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
-     target="_blank" rel="noopener"
-     aria-label="Conversar com a Luiza no WhatsApp (abre em nova aba)">
-    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icone-whatsapp"/></svg>
-  </a>
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <img src="foto-luiza-2.jpg" onerror="this.onerror=null;this.src='foto-luiza-800.jpg'" alt="Luiza Favacho, contadora" width="800" height="1000" loading="lazy">
+      <div>
+        <span class="etiqueta">Sobre mim</span>
+        <h2>Prazer, eu sou a Luiza</h2>
+        <p>Atuo na contabilidade há <strong>10 anos</strong>. Há 1 ano, já como contadora registrada no CRC-RJ, abri meu próprio escritório, onde cada cliente tem acompanhamento direto da contadora responsável.</p>
+        <p>Escolhi trabalhar com quem cuida de pessoas: profissionais da saúde e famílias atípicas. Acredito que contabilidade boa é aquela que você entende. Por isso explico cada passo e cuido dos detalhes que fazem diferença no seu bolso.</p>
+        <div class="numeros">
+          <div><strong>10 anos</strong><span>de rotina contábil, fiscal e de DP</span></div>
+          <div><strong>8 empresas</strong><span>atendidas hoje</span></div>
+          <div><strong>CRC-RJ 139252</strong><span>contadora responsável</span></div>
+        </div>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Vamos conversar</a>
+      </div>
+    </div>
+  </section>
 
-  <!-- Ícone do WhatsApp (definido uma vez, usado nos dois botões) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="icone-whatsapp" viewBox="0 0 16 16">
-      <path fill="currentColor" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-    </symbol>
-  </svg>
+  <!-- NO QUE ACREDITO + COMPROMISSOS -->
+  <section id="como-trabalho">
+    <div class="wrap">
+      <span class="etiqueta">No que acredito</span>
+      <h2>Contabilidade com propósito</h2>
+      <div class="grid-4">
+        <div class="valor"><h3>Perto de quem decide</h3><p>A contabilidade ao lado de quem administra, ajudando a tomar decisões, e não só cumprindo obrigações.</p></div>
+        <div class="valor"><h3>Burocracia explicada</h3><p>Cada guia, prazo e exigência explicados em linguagem simples, sem mistério.</p></div>
+        <div class="valor"><h3>Resultado, não só imposto</h3><p>Mostrar quanto você fatura, gasta e lucra. O imposto faz parte da conta, mas não é o centro dela.</p></div>
+        <div class="valor"><h3>Imposto devido, sem sonegar</h3><p>Pagar o imposto correto, nem mais nem menos, dentro da lei.</p></div>
+      </div>
 
-  <!-- Atualiza o ano do rodapé automaticamente -->
-  <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+      <div class="compromissos">
+        <span class="etiqueta">Como trabalho</span>
+        <h2>Meus compromissos com você</h2>
+        <div class="grid-4">
+          <div class="valor forte"><h3>Fala direto comigo</h3><p>Atendimento pela própria contadora, com retorno no mesmo dia útil.</p></div>
+          <div class="valor forte"><h3>Guias sem correria</h3><p>Impostos e folha enviados com pelo menos 5 dias de antecedência do vencimento.</p></div>
+          <div class="valor forte"><h3>Números explicados</h3><p>Um resumo mensal simples: quanto entrou, quanto foi de imposto e quanto sobrou.</p></div>
+          <div class="valor forte"><h3>Conversa periódica</h3><p>Reunião a cada trimestre, ou sempre que você precisar, para revisar e planejar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section id="faq">
+    <div class="wrap">
+      <span class="etiqueta">Perguntas frequentes</span>
+      <h2>Dúvidas comuns</h2>
+      <div class="faq-lista">
+        <details>
+          <summary>Sou psicóloga e atendo como pessoa física. Vale a pena abrir CNPJ?</summary>
+          <p>Depende do seu faturamento e dos seus gastos. Em muitos casos o CNPJ reduz bastante o imposto, mas é preciso fazer a conta. Eu faço essa simulação com você antes de qualquer decisão.</p>
+        </details>
+        <details>
+          <summary>O atendimento é presencial ou online?</summary>
+          <p>O dia a dia é resolvido online, pelo WhatsApp, e-mail e chamadas de vídeo, então dá para atender você de onde estiver. Reuniões podem ser combinadas sempre que precisar.</p>
+        </details>
+        <details>
+          <summary>As terapias do meu filho entram no Imposto de Renda?</summary>
+          <p>Despesas com profissionais de saúde, como fonoaudiólogos, psicólogos, terapeutas ocupacionais e fisioterapeutas, podem ser lançadas como despesas médicas, desde que comprovadas. Eu confiro recibos e dados de cada profissional para evitar a malha fina.</p>
+        </details>
+        <details>
+          <summary>Já caí na malha fina. Você consegue me ajudar?</summary>
+          <p>Sim. Analiso o motivo da pendência, organizo os documentos e faço a declaração retificadora quando necessário.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>O valor depende do serviço e do tamanho da sua operação. Me chame no WhatsApp: entendo a sua situação e envio uma proposta sem compromisso.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="cta-final nichos">
+    <div class="wrap">
+      <span class="etiqueta">Próximo passo</span>
+      <h2>Vamos conversar?</h2>
+      <p class="lead">Uma primeira reunião, sem compromisso, para conhecer a sua realidade, entender o que você precisa e apresentar a minha proposta de honorários.</p>
+      <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20receber%20sua%20proposta." target="_blank" rel="noopener">Quero receber uma proposta</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo-rodape" role="img" aria-label="Luiza Favacho Contabilidade"><span class="lf">LF</span><span class="nome">LUIZA FAVACHO</span><span class="sub">CONTABILIDADE</span></div>
+    <div class="linha">
+      <span>© 2026 Luiza Favacho · Contadora · CRC-RJ 139252 · WhatsApp (21) 99795-0711</span>
+      <a href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">Instagram @contadora.luizafavacho</a>
+    </div>
+    <p class="priv">Privacidade: este site não usa cookies, não tem formulários e não coleta seus dados pessoais. Se você me chamar no WhatsApp, as informações da conversa são usadas apenas para responder ao seu contato e prestar o serviço solicitado.</p>
+  </div>
+</footer>
+
+<a class="flutuante" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+</a>
+
+<script>
+  function rolar(direcao){
+    var c = document.getElementById('carrossel');
+    var passo = c.querySelector('.post').offsetWidth + 20;
+    c.scrollBy({left: direcao * passo, behavior: 'smooth'});
+  }
+</script>
 </body>
 </html>
