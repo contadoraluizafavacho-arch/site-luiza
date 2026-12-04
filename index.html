@@ -60,8 +60,9 @@
   .marca{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
   .marca .mono{width:40px;height:40px;border-radius:10px;background:var(--terracota);color:var(--creme);display:grid;place-items:center;font-family:'Lora',serif;font-weight:500;font-size:1.05rem;letter-spacing:-.04em;margin:0}
   .marca span:not(.mono){font-family:'Poppins',sans-serif;font-weight:400;font-size:.85rem;color:var(--suave);margin-left:6px}
-  nav{display:flex;gap:22px;font-size:.92rem;white-space:nowrap}
-  @media (max-width:1180px){nav{display:none}}
+  nav{display:flex;gap:18px;font-size:.88rem;white-space:nowrap}
+  @media (max-width:1280px){nav{display:none}}
+  @media (max-width:1400px){.marca span:not(.mono){display:none}}
   nav a{text-decoration:none;color:var(--marrom)}
   nav a:hover{color:var(--terracota)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--terracota);color:#fff;text-decoration:none;
@@ -114,6 +115,8 @@
   .checklist svg{flex:none;width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;margin-top:2px}
   .atipicas .btn{background:#fff;color:var(--terracota-esc);margin-top:28px}
   .atipicas .btn:hover{background:var(--creme)}
+  .atipicas.escura{background:var(--terracota-esc)}
+  .cartao.largo{grid-column:1/-1}
   .aviso{font-size:.82rem;color:#F6E3D6;margin-top:16px}
 
   /* Conteúdos (carrossel) */
@@ -228,6 +231,7 @@
       <a href="#para-quem">Para quem</a>
       <a href="#servicos">Serviços</a>
       <a href="#bpo-financeiro">BPO financeiro</a>
+      <a href="#familias-atipicas">Famílias atípicas</a>
       <a href="#noticias">Notícias</a>
       <a href="#conteudos">Conteúdos</a>
       <a href="#sobre">Sobre</a>
@@ -300,6 +304,13 @@
           <ul><li>Contas a pagar</li><li>Contas a receber</li><li>Conciliação bancária</li><li>Fluxo de caixa</li></ul>
           <a class="link" href="#bpo-financeiro">Como funciona →</a>
         </article>
+        <article class="cartao largo">
+          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.4-4.6 3.5-4.6s3.5 2 3.5 4.6"/></svg></div>
+          <h3>Famílias atípicas</h3>
+          <p>Imposto de Renda feito com atenção às despesas com terapias, laudos e dependentes, para a sua família não pagar imposto a mais nem cair na malha fina.</p>
+          <ul><li>Mães e pais atípicos</li><li>TEA, TDAH e outras condições</li><li>Terapias como despesa médica</li><li>Dependentes</li></ul>
+          <a class="link" href="#familias-atipicas">Saiba mais →</a>
+        </article>
       </div>
     </div>
   </section>
@@ -319,7 +330,7 @@
         <div class="servico"><span class="num">05</span><div><h3>Carnê-leão para autônomos</h3><p>Para profissionais liberais que atendem como pessoa física: recibos e lançamentos mensais organizados e conferidos.</p></div></div>
         <div class="servico"><span class="num">06</span><div><h3>Planejamento tributário</h3><p>Revisão anual do seu regime para você pagar o imposto certo, nem um real a mais.</p></div></div>
         <div class="servico"><span class="num">07</span><div><h3>Departamento pessoal</h3><p>Folha, pró-labore, eSocial, admissões, férias e rescisões, feitos por parceira especializada, com meu acompanhamento.</p></div></div>
-        <div class="servico"><span class="num">08</span><div><h3>Imposto de Renda</h3><p>Declaração de pessoa física completa, conferindo cada dedução e dependente com você.</p></div></div>
+        <div class="servico"><span class="num">08</span><div><h3>Imposto de Renda</h3><p>Declaração de pessoa física completa, com atenção a despesas médicas, dependentes e famílias atípicas.</p></div></div>
       </div>
       <div class="reforma">
         <strong>Reforma Tributária:</strong> a CBS e o IBS já começaram a entrar na rotina das empresas, e quem está no Simples terá escolhas a fazer. Eu analiso o seu caso e oriento cada passo.
@@ -383,6 +394,26 @@
     </div>
   </section>
 
+  <!-- FAMÍLIAS ATÍPICAS -->
+  <section class="atipicas escura" id="familias-atipicas">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Imposto de Renda · Famílias atípicas</span>
+        <h2>Sua família pode estar pagando imposto a mais</h2>
+        <p class="lead">Terapias, consultas e acompanhamento do seu filho podem reduzir o seu imposto ou aumentar a sua restituição. Mas os detalhes fazem diferença, e um erro leva direto para a malha fina.</p>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20de%20uma%20fam%C3%ADlia%20at%C3%ADpica%20e%20quero%20ajuda%20com%20o%20Imposto%20de%20Renda." target="_blank" rel="noopener">Quero revisar a minha declaração</a>
+        <p class="aviso">Atendimento da declaração o ano todo. A temporada do IR vai de março a maio: quanto antes você organizar, mais tranquilo fica.</p>
+      </div>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Terapias como despesa médica:</strong> fonoaudiologia, terapia ocupacional, psicologia e fisioterapia lançadas do jeito certo.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Dependentes:</strong> quem pode ser incluído e em quais casos não há limite de idade.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Recibos e laudos organizados:</strong> uma rotina simples para guardar tudo ao longo do ano.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Escola especializada:</strong> o que a lei permite deduzir e o que depende de decisão judicial, para não cair na malha fina.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Rede de parceiros:</strong> indico despachante e advogados de confiança para isenções e ações judiciais.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- CONTEÚDOS (CARROSSEL) -->
   <section id="conteudos">
     <div class="wrap">
@@ -390,7 +421,7 @@
         <div>
           <span class="etiqueta">Conteúdos</span>
           <h2>Dicas que eu publico no Instagram</h2>
-          <p class="lead">Carrosséis curtos sobre imposto, MEI, empresas e finanças. Toque em um cartão para ver no Instagram.</p>
+          <p class="lead">Carrosséis curtos sobre imposto, MEI, empresas, finanças e famílias atípicas. Toque em um cartão para ver no Instagram.</p>
         </div>
         <div class="setas">
           <button class="seta" type="button" aria-label="Conteúdo anterior" onclick="rolar(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -400,6 +431,12 @@
 
       <div class="carrossel" id="carrossel">
         <a class="post escuro" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
+          <span class="tag">Famílias atípicas</span>
+          <h3>Família atípica pode estar pagando imposto a mais</h3>
+          <p>O que entra como despesa médica e onde muitas famílias deixam dinheiro na mesa.</p>
+          <div class="rodape"><span>Luiza Favacho | Contadora</span><b>Ver →</b></div>
+        </a>
+        <a class="post" href="https://www.instagram.com/contadora.luizafavacho/" target="_blank" rel="noopener">
           <span class="tag">Finanças</span>
           <h3>Separe as contas da pessoa física e da empresa</h3>
           <p>O primeiro passo para saber se o seu negócio dá lucro de verdade.</p>
@@ -516,6 +553,10 @@
         <details>
           <summary>Posso contratar só a contabilidade ou só o BPO financeiro?</summary>
           <p>Sim. Os serviços podem ser contratados separados ou juntos. Na primeira conversa eu entendo o que você precisa e monto a proposta.</p>
+        </details>
+        <details>
+          <summary>As terapias do meu filho entram no Imposto de Renda?</summary>
+          <p>Despesas com profissionais de saúde, como fonoaudiólogos, psicólogos, terapeutas ocupacionais e fisioterapeutas, podem ser lançadas como despesas médicas, desde que comprovadas. Eu confiro recibos e dados de cada profissional para evitar a malha fina.</p>
         </details>
         <details>
           <summary>Já caí na malha fina. Você consegue me ajudar?</summary>
