@@ -161,7 +161,6 @@
   .valor h3{font-size:1.12rem}
   .valor p{color:var(--suave);font-size:.92rem}
   .valor.forte{border-top-color:var(--terracota-esc)}
-  .compromissos{margin-top:72px}
   @media (max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.grid-4{grid-template-columns:1fr}}
 
@@ -178,6 +177,26 @@
   .noticia .fonte a{color:var(--terracota);font-weight:600}
   .nota-noticias{margin-top:22px;font-size:.85rem;color:var(--suave)}
   @media (max-width:900px){.grid-noticias{grid-template-columns:1fr}}
+
+  /* Favacho Descomplica */
+  .descomplica{background:var(--creme)}
+  .marca-desc{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .marca-desc .lf-desc{width:52px;height:52px;border-radius:14px;background:var(--terracota-esc);color:var(--creme);display:grid;place-items:center;font-family:'Lora',serif;font-size:1.3rem;letter-spacing:-.04em}
+  .marca-desc strong{display:block;font-family:'Lora',serif;font-style:italic;font-size:1.6rem;color:var(--terracota-esc);line-height:1.1}
+  .marca-desc span{font-size:.88rem;color:var(--suave)}
+  .dica-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+  .dica-principal{background:#fff;border:1px solid var(--terracota-clara);border-radius:var(--raio);padding:34px}
+  .dica-principal h2{font-size:clamp(1.5rem,3vw,2rem)}
+  .dica-principal p{color:var(--suave);margin-bottom:18px}
+  .dica-principal ol{padding-left:20px;display:flex;flex-direction:column;gap:12px;color:var(--marrom)}
+  .dica-principal li::marker{color:var(--terracota);font-weight:700}
+  .tag-dica{display:inline-block;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;background:var(--terracota-clara);color:var(--terracota-esc);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .dicas-rapidas{display:flex;flex-direction:column;gap:18px}
+  .dica-rapida{background:var(--terracota);color:#fff;border-radius:var(--raio);padding:26px}
+  .dica-rapida h3{color:#fff;font-size:1.15rem}
+  .dica-rapida p{color:#F6E3D6;font-size:.92rem}
+  .dicas-rapidas .btn{align-self:flex-start}
+  @media (max-width:900px){.dica-grid{grid-template-columns:1fr}}
 
   /* FAQ */
   .faq-lista{margin-top:36px;display:flex;flex-direction:column;gap:12px;max-width:820px}
@@ -228,14 +247,14 @@
   <div class="wrap">
     <a class="marca" href="#inicio"><span class="mono" aria-hidden="true">LF</span>Luiza Favacho <span>Contabilidade</span></a>
     <nav aria-label="Menu principal">
+      <a href="#sobre">Quem sou</a>
+      <a href="#proposito">Propósito</a>
       <a href="#para-quem">Para quem</a>
       <a href="#servicos">Serviços</a>
       <a href="#bpo-financeiro">BPO financeiro</a>
       <a href="#familias-atipicas">Famílias atípicas</a>
       <a href="#noticias">Notícias</a>
-      <a href="#conteudos">Conteúdos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#como-trabalho">Como trabalho</a>
+      <a href="#descomplica">Descomplica</a>
     </nav>
     <a class="btn btn-sm" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -262,6 +281,40 @@
         <img src="foto-luiza-800.jpg" alt="Luiza Favacho, contadora, sorrindo, de blazer preto e blusa branca" width="800" height="1000">
         <div class="selo-foto"><strong>10 anos de experiência</strong>Contadora · CRC-RJ 139252</div>
       </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOU -->
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <img src="foto-luiza-2.jpg" onerror="this.onerror=null;this.src='foto-luiza-800.jpg'" alt="Luiza Favacho, contadora" width="800" height="1000" loading="lazy">
+      <div>
+        <span class="etiqueta">Quem sou</span>
+        <h2>10 anos de experiência, com a atenção de um escritório novo</h2>
+        <p>Atuo na contabilidade há <strong>10 anos</strong>. Há 1 ano, já como contadora registrada no CRC-RJ, abri meu próprio escritório, onde cada cliente tem acompanhamento direto da contadora responsável.</p>
+        <p>Atendo profissionais liberais, MEIs e pequenas empresas, na contabilidade e no financeiro. Acredito que contabilidade boa é aquela que você entende. Por isso explico cada passo e cuido dos detalhes que fazem diferença no seu bolso.</p>
+        <div class="numeros">
+          <div><strong>10 anos</strong><span>de rotina contábil, fiscal e de DP</span></div>
+          <div><strong>8 empresas</strong><span>atendidas hoje</span></div>
+          <div><strong>CRC-RJ 139252</strong><span>contadora responsável</span></div>
+        </div>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Vamos conversar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTABILIDADE COM PROPÓSITO -->
+  <section id="proposito">
+    <div class="wrap">
+      <span class="etiqueta">No que acredito</span>
+      <h2>Contabilidade com propósito</h2>
+      <div class="grid-4">
+        <div class="valor"><h3>Perto de quem decide</h3><p>A contabilidade ao lado de quem administra, ajudando a tomar decisões, e não só cumprindo obrigações.</p></div>
+        <div class="valor"><h3>Burocracia explicada</h3><p>Cada guia, prazo e exigência explicados em linguagem simples, sem mistério.</p></div>
+        <div class="valor"><h3>Resultado, não só imposto</h3><p>Mostrar quanto você fatura, gasta e lucra. O imposto faz parte da conta, mas não é o centro dela.</p></div>
+        <div class="valor"><h3>Imposto devido, sem sonegar</h3><p>Pagar o imposto correto, nem mais nem menos, dentro da lei.</p></div>
+      </div>
+
     </div>
   </section>
 
@@ -414,6 +467,30 @@
     </div>
   </section>
 
+  <!-- FAVACHO DESCOMPLICA -->
+  <section class="descomplica" id="descomplica">
+    <div class="wrap">
+      <div class="marca-desc"><span class="lf-desc">LF</span><div><strong>Favacho Descomplica</strong><span>A dica financeira e contábil da vez</span></div></div>
+      <div class="dica-grid">
+        <article class="dica-principal">
+          <span class="tag-dica">Dica da vez</span>
+          <h2>Separe o dinheiro da pessoa física do dinheiro da empresa</h2>
+          <p>Quando tudo cai na mesma conta, você não sabe se o negócio dá lucro, mistura gastos pessoais com despesas da empresa e complica a contabilidade e o Imposto de Renda.</p>
+          <ol>
+            <li><strong>Abra uma conta só para o negócio.</strong> Todo recebimento de cliente entra nela, e as despesas da empresa saem dela.</li>
+            <li><strong>Pague-se um valor fixo por mês.</strong> Transfira para a sua conta pessoal sempre o mesmo valor, como um salário. A forma certa (pró-labore ou lucro) eu te ajudo a definir.</li>
+            <li><strong>Nada de pagar contas de casa com a conta da empresa.</strong> Se precisar de mais dinheiro, faça uma retirada e registre.</li>
+          </ol>
+        </article>
+        <div class="dicas-rapidas">
+          <div class="dica-rapida"><h3>Reserve o imposto todo mês</h3><p>Separe uma parte de cada recebimento numa conta à parte. Assim a guia nunca pega você de surpresa.</p></div>
+          <div class="dica-rapida"><h3>Guarde notas e recibos</h3><p>Uma pasta no celular para comprovantes do mês já evita horas de procura na hora do Imposto de Renda.</p></div>
+          <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vi%20a%20dica%20do%20Favacho%20Descomplica%20e%20quero%20organizar%20minhas%20finan%C3%A7as." target="_blank" rel="noopener">Quero organizar minhas finanças</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTEÚDOS (CARROSSEL) -->
   <section id="conteudos">
     <div class="wrap">
@@ -488,38 +565,10 @@
     </div>
   </section>
 
-  <!-- SOBRE -->
-  <section class="sobre" id="sobre">
+  <!-- COMPROMISSOS -->
+  <section class="nichos" id="como-trabalho">
     <div class="wrap">
-      <img src="foto-luiza-2.jpg" onerror="this.onerror=null;this.src='foto-luiza-800.jpg'" alt="Luiza Favacho, contadora" width="800" height="1000" loading="lazy">
       <div>
-        <span class="etiqueta">Sobre mim</span>
-        <h2>Prazer, eu sou a Luiza</h2>
-        <p>Atuo na contabilidade há <strong>10 anos</strong>. Há 1 ano, já como contadora registrada no CRC-RJ, abri meu próprio escritório, onde cada cliente tem acompanhamento direto da contadora responsável.</p>
-        <p>Atendo profissionais liberais, MEIs e pequenas empresas, na contabilidade e no financeiro. Acredito que contabilidade boa é aquela que você entende. Por isso explico cada passo e cuido dos detalhes que fazem diferença no seu bolso.</p>
-        <div class="numeros">
-          <div><strong>10 anos</strong><span>de rotina contábil, fiscal e de DP</span></div>
-          <div><strong>8 empresas</strong><span>atendidas hoje</span></div>
-          <div><strong>CRC-RJ 139252</strong><span>contadora responsável</span></div>
-        </div>
-        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Vamos conversar</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- NO QUE ACREDITO + COMPROMISSOS -->
-  <section id="como-trabalho">
-    <div class="wrap">
-      <span class="etiqueta">No que acredito</span>
-      <h2>Contabilidade com propósito</h2>
-      <div class="grid-4">
-        <div class="valor"><h3>Perto de quem decide</h3><p>A contabilidade ao lado de quem administra, ajudando a tomar decisões, e não só cumprindo obrigações.</p></div>
-        <div class="valor"><h3>Burocracia explicada</h3><p>Cada guia, prazo e exigência explicados em linguagem simples, sem mistério.</p></div>
-        <div class="valor"><h3>Resultado, não só imposto</h3><p>Mostrar quanto você fatura, gasta e lucra. O imposto faz parte da conta, mas não é o centro dela.</p></div>
-        <div class="valor"><h3>Imposto devido, sem sonegar</h3><p>Pagar o imposto correto, nem mais nem menos, dentro da lei.</p></div>
-      </div>
-
-      <div class="compromissos">
         <span class="etiqueta">Como trabalho</span>
         <h2>Meus compromissos com você</h2>
         <div class="grid-4">
