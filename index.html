@@ -59,9 +59,8 @@
   .marca{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
   .marca .mono{width:40px;height:40px;border-radius:10px;background:var(--terracota);color:var(--creme);display:grid;place-items:center;font-family:'Lora',serif;font-weight:500;font-size:1.05rem;letter-spacing:-.04em;margin:0}
   .marca span:not(.mono){font-family:'Poppins',sans-serif;font-weight:400;font-size:.85rem;color:var(--suave);margin-left:6px}
-  nav{display:flex;gap:18px;font-size:.88rem;white-space:nowrap}
-  @media (max-width:1280px){nav{display:none}}
-  @media (max-width:1400px){.marca span:not(.mono){display:none}}
+  nav{display:flex;gap:24px;font-size:.92rem;white-space:nowrap}
+  @media (max-width:1060px){nav{display:none}}
   nav a{text-decoration:none;color:var(--marrom)}
   nav a:hover{color:var(--terracota)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--terracota);color:#fff;text-decoration:none;
@@ -79,6 +78,11 @@
   .hero h1 em{color:var(--terracota);font-style:italic}
   .hero .lead{margin-bottom:32px}
   .acoes{display:flex;flex-wrap:wrap;gap:14px}
+  .escolha{font-weight:600;color:var(--terracota-esc);margin-bottom:12px}
+  .btn-caminho{padding:18px 30px;font-size:1.02rem}
+  .btn-caminho+.btn-caminho{background:var(--terracota-esc)}
+  .ou-whats{margin-top:16px;font-size:.92rem;color:var(--suave)}
+  .ou-whats a{color:var(--terracota);font-weight:600}
   .foto-hero{position:relative}
   .foto-hero::before{content:"";position:absolute;inset:22px -22px -22px 22px;background:var(--terracota-clara);border-radius:var(--raio)}
   .foto-hero img{position:relative;border-radius:var(--raio);aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -87,6 +91,7 @@
 
   /* Nichos */
   .nichos{background:var(--creme-2)}
+  .grid-cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
   .grid-3{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
   .cartao{background:#fff;border:1px solid var(--terracota-clara);border-radius:var(--raio);padding:30px;display:flex;flex-direction:column;gap:10px}
   .cartao .icone{width:48px;height:48px;border-radius:12px;background:var(--creme);display:grid;place-items:center;color:var(--terracota);margin-bottom:6px}
@@ -115,7 +120,6 @@
   .atipicas .btn{background:#fff;color:var(--terracota-esc);margin-top:28px}
   .atipicas .btn:hover{background:var(--creme)}
   .atipicas.escura{background:var(--terracota-esc)}
-  .cartao.largo{grid-column:1/-1}
   .aviso{font-size:.82rem;color:#F6E3D6;margin-top:16px}
 
   /* Conteúdos (carrossel) */
@@ -229,7 +233,7 @@
     nav{display:none}
     .hero .wrap,.atipicas .wrap,.sobre .wrap{grid-template-columns:1fr;gap:40px}
     .foto-hero{max-width:420px;margin:0 auto}
-    .grid-3,.servicos-lista{grid-template-columns:1fr}
+    .grid-3,.grid-cards-3,.servicos-lista{grid-template-columns:1fr}
     section{padding:64px 0}
   }
   @media (max-width:560px){
@@ -247,11 +251,8 @@
     <a class="marca" href="#inicio"><span class="mono" aria-hidden="true">LF</span>Luiza Favacho <span>Contabilidade</span></a>
     <nav aria-label="Menu principal">
       <a href="#sobre">Quem sou</a>
-      <a href="#proposito">Propósito</a>
-      <a href="#para-quem">Para quem</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#bpo-financeiro">BPO financeiro</a>
-      <a href="#familias-atipicas">Famílias atípicas</a>
+      <a href="#para-voce">Para você</a>
+      <a href="#para-empresa">Para sua empresa</a>
       <a href="#noticias">Notícias</a>
       <a href="#descomplica">Descomplica</a>
     </nav>
@@ -268,13 +269,12 @@
         <span class="etiqueta">Contabilidade com cuidado</span>
         <h1>Contabilidade para <em>profissionais liberais</em>, MEIs e empresas.</h1>
         <p class="lead">Você cuida dos seus clientes e do seu negócio. Eu cuido da contabilidade e do financeiro, com linguagem clara e atendimento próximo, para você pagar o imposto certo e saber quanto realmente sobra.</p>
+        <p class="escolha">Por onde você quer começar?</p>
         <div class="acoes">
-          <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
-            Fale comigo no WhatsApp
-          </a>
-          <a class="btn btn-claro" href="#para-quem">Veja para quem eu trabalho</a>
+          <a class="btn btn-caminho" href="#para-voce">Sou autônomo ou MEI <span aria-hidden="true">→</span></a>
+          <a class="btn btn-caminho" href="#para-empresa">Tenho uma empresa <span aria-hidden="true">→</span></a>
         </div>
+        <p class="ou-whats">Ou <a href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">fale direto comigo no WhatsApp</a>.</p>
       </div>
       <div class="foto-hero">
         <img src="foto-luiza-800.jpg" alt="Luiza Favacho, contadora, sorrindo, de blazer preto e blusa branca" width="800" height="1000">
@@ -316,14 +316,13 @@
     </div>
   </section>
 
-  <!-- NICHOS -->
-  <section class="nichos" id="para-quem">
+  <!-- PARA VOCÊ -->
+  <section class="nichos" id="para-voce">
     <div class="wrap">
-      <span class="etiqueta">Para quem eu trabalho</span>
-      <h2>Contabilidade feita para a sua realidade</h2>
-      <p class="lead">Cada profissão e cada empresa têm regras próprias de imposto. Por isso o atendimento é pensado para a sua realidade.</p>
-
-      <div class="grid-3">
+      <span class="etiqueta">Para você</span>
+      <h2>Autônomo, profissional liberal ou MEI</h2>
+      <p class="lead">Para quem trabalha por conta própria e quer pagar o imposto certo, sem dor de cabeça.</p>
+      <div class="grid-cards-3">
         <article class="cartao">
           <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
           <h3>Profissionais liberais</h3>
@@ -331,7 +330,6 @@
           <ul><li>Advogados</li><li>Arquitetos</li><li>Engenheiros</li><li>Consultores</li><li>Designers</li><li>Profissionais de TI</li></ul>
           <a class="link" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20profissional%20liberal%20e%20quero%20saber%20como%20pagar%20menos%20imposto." target="_blank" rel="noopener">Sou profissional liberal →</a>
         </article>
-
         <article class="cartao">
           <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
           <h3>MEI</h3>
@@ -339,7 +337,44 @@
           <ul><li>Abertura de MEI</li><li>DAS mensal</li><li>Declaração anual</li><li>Desenquadramento</li></ul>
           <a class="link" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20MEI%20e%20quero%20ajuda%20para%20manter%20tudo%20em%20dia." target="_blank" rel="noopener">Sou MEI →</a>
         </article>
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Imposto de Renda</h3>
+          <p>Declaração completa, conferindo cada dedução e dependente com você. Para famílias atípicas, atenção especial a terapias, laudos e despesas médicas.</p>
+          <ul><li>Declaração anual</li><li>Malha fina</li><li>Famílias atípicas</li></ul>
+          <a class="link" href="#familias-atipicas">Famílias atípicas: saiba mais →</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
+  <!-- FAMÍLIAS ATÍPICAS -->
+  <section class="atipicas escura" id="familias-atipicas">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Imposto de Renda · Famílias atípicas</span>
+        <h2>Sua família pode estar pagando imposto a mais</h2>
+        <p class="lead">Terapias, consultas e acompanhamento do seu filho podem reduzir o seu imposto ou aumentar a sua restituição. Mas os detalhes fazem diferença, e um erro leva direto para a malha fina.</p>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20de%20uma%20fam%C3%ADlia%20at%C3%ADpica%20e%20quero%20ajuda%20com%20o%20Imposto%20de%20Renda." target="_blank" rel="noopener">Quero revisar a minha declaração</a>
+        <p class="aviso">Atendimento da declaração o ano todo. A temporada do IR vai de março a maio: quanto antes você organizar, mais tranquilo fica.</p>
+      </div>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Terapias como despesa médica:</strong> fonoaudiologia, terapia ocupacional, psicologia e fisioterapia lançadas do jeito certo.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Dependentes:</strong> quem pode ser incluído e em quais casos não há limite de idade.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Recibos e laudos organizados:</strong> uma rotina simples para guardar tudo ao longo do ano.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Escola especializada:</strong> o que a lei permite deduzir e o que depende de decisão judicial, para não cair na malha fina.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Rede de parceiros:</strong> indico despachante e advogados de confiança para isenções e ações judiciais.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARA A SUA EMPRESA -->
+  <section class="nichos" id="para-empresa">
+    <div class="wrap">
+      <span class="etiqueta">Para a sua empresa</span>
+      <h2>Contabilidade e financeiro em um só lugar</h2>
+      <p class="lead">Para micro e pequenas empresas que querem impostos em dia e números que fazem sentido.</p>
+      <div class="grid-3">
         <article class="cartao">
           <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M12 8v4M10 10h4"/></svg></div>
           <h3>Contabilidade empresarial</h3>
@@ -347,7 +382,6 @@
           <ul><li>Microempresas</li><li>Empresas de pequeno porte</li><li>Prestadores de serviço</li><li>Comércio</li></ul>
           <a class="link" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20tenho%20uma%20empresa%20e%20quero%20saber%20sobre%20a%20contabilidade%20mensal." target="_blank" rel="noopener">Falar sobre a minha empresa →</a>
         </article>
-
         <article class="cartao">
           <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></div>
           <h3>BPO financeiro</h3>
@@ -355,14 +389,27 @@
           <ul><li>Contas a pagar</li><li>Contas a receber</li><li>Conciliação bancária</li><li>Fluxo de caixa</li></ul>
           <a class="link" href="#bpo-financeiro">Como funciona →</a>
         </article>
-        <article class="cartao largo">
-          <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.4-4.6 3.5-4.6s3.5 2 3.5 4.6"/></svg></div>
-          <h3>Famílias atípicas</h3>
-          <p>Imposto de Renda feito com atenção às despesas com terapias, laudos e dependentes, para a sua família não pagar imposto a mais nem cair na malha fina.</p>
-          <ul><li>Mães e pais atípicos</li><li>TEA, TDAH e outras condições</li><li>Terapias como despesa médica</li><li>Dependentes</li></ul>
-          <a class="link" href="#familias-atipicas">Saiba mais →</a>
-        </article>
       </div>
+    </div>
+  </section>
+
+  <!-- BPO FINANCEIRO -->
+  <section class="atipicas" id="bpo-financeiro">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">BPO financeiro</span>
+        <h2>O financeiro da sua empresa em dia, sem você perder horas</h2>
+        <p class="lead">Pagar contas, cobrar clientes, conferir o banco e fechar o mês tomam tempo de quem deveria estar atendendo e vendendo. Eu assumo essa rotina e te entrego os números prontos.</p>
+        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20quero%20saber%20mais%20sobre%20o%20BPO%20financeiro." target="_blank" rel="noopener">Quero organizar meu financeiro</a>
+        <p class="aviso">Junto com a contabilidade, tudo fica num lugar só: menos retrabalho e números que batem.</p>
+      </div>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Contas a pagar e a receber:</strong> lançadas, agendadas e acompanhadas, sem atraso e sem juros.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Conciliação bancária:</strong> cada entrada e saída do banco conferida todo mês.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Notas fiscais e cobranças:</strong> emissão organizada para você receber em dia.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Fluxo de caixa:</strong> visão dos próximos meses para planejar compras, investimentos e retiradas.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Relatório mensal:</strong> faturamento, despesas, impostos e lucro, explicados em linguagem simples.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -386,26 +433,6 @@
       <div class="reforma">
         <strong>Reforma Tributária:</strong> a CBS e o IBS já começaram a entrar na rotina das empresas, e quem está no Simples terá escolhas a fazer. Eu analiso o seu caso e oriento cada passo.
       </div>
-    </div>
-  </section>
-
-  <!-- BPO FINANCEIRO -->
-  <section class="atipicas" id="bpo-financeiro">
-    <div class="wrap">
-      <div>
-        <span class="etiqueta">BPO financeiro</span>
-        <h2>O financeiro da sua empresa em dia, sem você perder horas</h2>
-        <p class="lead">Pagar contas, cobrar clientes, conferir o banco e fechar o mês tomam tempo de quem deveria estar atendendo e vendendo. Eu assumo essa rotina e te entrego os números prontos.</p>
-        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20quero%20saber%20mais%20sobre%20o%20BPO%20financeiro." target="_blank" rel="noopener">Quero organizar meu financeiro</a>
-        <p class="aviso">Junto com a contabilidade, tudo fica num lugar só: menos retrabalho e números que batem.</p>
-      </div>
-      <ul class="checklist">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Contas a pagar e a receber:</strong> lançadas, agendadas e acompanhadas, sem atraso e sem juros.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Conciliação bancária:</strong> cada entrada e saída do banco conferida todo mês.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Notas fiscais e cobranças:</strong> emissão organizada para você receber em dia.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Fluxo de caixa:</strong> visão dos próximos meses para planejar compras, investimentos e retiradas.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Relatório mensal:</strong> faturamento, despesas, impostos e lucro, explicados em linguagem simples.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -442,26 +469,6 @@
         </article>
       </div>
       <p class="nota-noticias">Atualizado em 04/12/2026. Quer saber como essas mudanças afetam você? <a href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20vi%20as%20not%C3%ADcias%20no%20site%20e%20quero%20saber%20como%20isso%20me%20afeta." target="_blank" rel="noopener">Fale comigo no WhatsApp</a>.</p>
-    </div>
-  </section>
-
-  <!-- FAMÍLIAS ATÍPICAS -->
-  <section class="atipicas escura" id="familias-atipicas">
-    <div class="wrap">
-      <div>
-        <span class="etiqueta">Imposto de Renda · Famílias atípicas</span>
-        <h2>Sua família pode estar pagando imposto a mais</h2>
-        <p class="lead">Terapias, consultas e acompanhamento do seu filho podem reduzir o seu imposto ou aumentar a sua restituição. Mas os detalhes fazem diferença, e um erro leva direto para a malha fina.</p>
-        <a class="btn" href="https://wa.me/5521997950711?text=Ol%C3%A1%20Luiza%2C%20sou%20de%20uma%20fam%C3%ADlia%20at%C3%ADpica%20e%20quero%20ajuda%20com%20o%20Imposto%20de%20Renda." target="_blank" rel="noopener">Quero revisar a minha declaração</a>
-        <p class="aviso">Atendimento da declaração o ano todo. A temporada do IR vai de março a maio: quanto antes você organizar, mais tranquilo fica.</p>
-      </div>
-      <ul class="checklist">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Terapias como despesa médica:</strong> fonoaudiologia, terapia ocupacional, psicologia e fisioterapia lançadas do jeito certo.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Dependentes:</strong> quem pode ser incluído e em quais casos não há limite de idade.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Recibos e laudos organizados:</strong> uma rotina simples para guardar tudo ao longo do ano.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Escola especializada:</strong> o que a lei permite deduzir e o que depende de decisão judicial, para não cair na malha fina.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Rede de parceiros:</strong> indico despachante e advogados de confiança para isenções e ações judiciais.</span></li>
-      </ul>
     </div>
   </section>
 
