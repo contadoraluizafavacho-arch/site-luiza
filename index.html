@@ -50,7 +50,7 @@
   .etiqueta{display:inline-block;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
     color:var(--terracota);background:var(--creme-2);border:1px solid var(--terracota-clara);padding:6px 14px;border-radius:999px;margin-bottom:18px}
   .lead{color:var(--suave);font-size:1.08rem;max-width:620px}
-  section{padding:88px 0}
+  section{padding:80px 0}
 
   /* Cabeçalho */
   header{position:sticky;top:0;z-index:20;background:rgba(246,237,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--terracota-clara)}
@@ -72,11 +72,11 @@
   .btn-claro:hover{background:var(--terracota);color:#fff}
 
   /* Destaque */
-  .hero{padding:64px 0 88px}
+  .hero{padding:28px 0 64px}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);margin-bottom:20px}
+  .hero h1{font-size:clamp(2.2rem,4.4vw,3.2rem);margin-bottom:16px}
   .hero h1 em{color:var(--terracota);font-style:italic}
-  .hero .lead{margin-bottom:32px}
+  .hero .lead{margin-bottom:22px}
   .acoes{display:flex;flex-wrap:wrap;gap:14px}
   .escolha{font-weight:600;color:var(--terracota-esc);margin-bottom:12px}
   .btn-caminho{padding:18px 30px;font-size:1.02rem}
@@ -85,7 +85,8 @@
   .ou-whats a{color:var(--terracota);font-weight:600}
   .foto-hero{position:relative}
   .foto-hero::before{content:"";position:absolute;inset:22px -22px -22px 22px;background:var(--terracota-clara);border-radius:var(--raio)}
-  .foto-hero img{position:relative;border-radius:var(--raio);aspect-ratio:4/5;object-fit:cover;width:100%}
+  .foto-hero img{position:relative;border-radius:var(--raio);aspect-ratio:4/5;object-fit:cover;object-position:center top;width:100%;max-height:min(540px,72vh)}
+  .foto-hero{max-width:430px;justify-self:end}
   .selo-foto{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(59,36,24,.12);font-size:.85rem}
   .selo-foto strong{display:block;font-family:'Lora',serif;color:var(--terracota-esc);font-size:1rem}
 
@@ -157,6 +158,8 @@
   .numeros strong{display:block;font-family:'Lora',serif;color:var(--terracota-esc);font-size:1.15rem}
   .numeros span{font-size:.85rem;color:var(--suave)}
 
+  .servicos-chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .servicos-chips li{background:var(--creme-2);border:1px solid var(--terracota-clara);color:var(--terracota-esc);border-radius:999px;padding:9px 18px;font-size:.92rem}
   /* Reforma, valores e compromissos */
   .reforma{margin-top:26px;padding:20px 24px;border-radius:14px;background:var(--terracota-clara);color:var(--terracota-esc);font-size:.95rem}
   .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
@@ -214,7 +217,7 @@
   .cta-final{text-align:center}
   .cta-final .lead{margin:0 auto 30px}
 
-  footer{background:var(--marrom);color:#E9D8CC;padding:44px 0;font-size:.85rem}
+  footer{background:var(--marrom);color:#E9D8CC;padding:44px 0 96px;font-size:.85rem}
   footer .wrap{display:flex;flex-direction:column;gap:14px}
   footer .linha{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   footer a{color:#fff}
@@ -232,7 +235,7 @@
   @media (max-width:900px){
     nav{display:none}
     .hero .wrap,.atipicas .wrap,.sobre .wrap{grid-template-columns:1fr;gap:40px}
-    .foto-hero{max-width:420px;margin:0 auto}
+    .foto-hero{max-width:420px;margin:0 auto;justify-self:center}
     .grid-3,.grid-cards-3,.servicos-lista{grid-template-columns:1fr}
     section{padding:64px 0}
   }
@@ -241,6 +244,8 @@
     .acoes .btn{width:100%}
     .post{flex-basis:82%}
     .selo-foto{left:8px}
+    .flutuante{width:50px;height:50px;right:14px;bottom:14px}
+    .flutuante svg{width:26px;height:26px}
   }
 </style>
 </head>
@@ -414,22 +419,22 @@
   </section>
 
   <!-- SERVIÇOS -->
-  <section id="servicos">
+  <section id="servicos" class="servicos-compacto">
     <div class="wrap">
       <span class="etiqueta">Serviços</span>
-      <h2>Como posso ajudar</h2>
+      <h2>Todos os serviços</h2>
       <p class="lead">Do primeiro CNPJ à declaração anual, com orientação em cada etapa.</p>
 
-      <div class="servicos-lista">
-        <div class="servico"><span class="num">01</span><div><h3>Abertura e legalização</h3><p>CNPJ, escolha do melhor regime, alterações no contrato social, alvarás e certidões.</p></div></div>
-        <div class="servico"><span class="num">02</span><div><h3>Contabilidade empresarial</h3><p>Apuração de impostos, escrituração, balanço e DRE em dia, documentos que o banco pede para liberar crédito.</p></div></div>
-        <div class="servico"><span class="num">03</span><div><h3>BPO financeiro</h3><p>Contas a pagar e a receber, conciliação bancária, fluxo de caixa e relatório mensal do resultado.</p></div></div>
-        <div class="servico"><span class="num">04</span><div><h3>MEI completo</h3><p>Abertura, guias DAS, declaração anual e acompanhamento do faturamento para não estourar o limite.</p></div></div>
-        <div class="servico"><span class="num">05</span><div><h3>Carnê-leão para autônomos</h3><p>Para profissionais liberais que atendem como pessoa física: recibos e lançamentos mensais organizados e conferidos.</p></div></div>
-        <div class="servico"><span class="num">06</span><div><h3>Planejamento tributário</h3><p>Revisão anual do seu regime para você pagar o imposto certo, nem um real a mais.</p></div></div>
-        <div class="servico"><span class="num">07</span><div><h3>Departamento pessoal</h3><p>Folha, pró-labore, eSocial, admissões, férias e rescisões, feitos por parceira especializada, com meu acompanhamento.</p></div></div>
-        <div class="servico"><span class="num">08</span><div><h3>Imposto de Renda</h3><p>Declaração de pessoa física completa, com atenção a despesas médicas, dependentes e famílias atípicas.</p></div></div>
-      </div>
+      <ul class="servicos-chips">
+        <li>Abertura de empresa e legalização</li>
+        <li>Alvarás e certidões</li>
+        <li>Planejamento tributário anual</li>
+        <li>Carnê-leão para autônomos</li>
+        <li>Departamento pessoal (com parceira)</li>
+        <li>Imposto de Renda pessoa física</li>
+        <li>MEI completo</li>
+        <li>BPO financeiro</li>
+      </ul>
       <div class="reforma">
         <strong>Reforma Tributária:</strong> a CBS e o IBS já começaram a entrar na rotina das empresas, e quem está no Simples terá escolhas a fazer. Eu analiso o seu caso e oriento cada passo.
       </div>
